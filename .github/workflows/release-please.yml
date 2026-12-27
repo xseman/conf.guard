@@ -37,17 +37,19 @@ jobs:
               with:
                   ref: ${{ github.event.inputs.tag || 'master' }}
 
+            # No registry-url: it makes setup-node write an .npmrc with a placeholder
+            # NODE_AUTH_TOKEN, which npm would use instead of exchanging the OIDC token.
             - uses: actions/setup-node@v4
               if: ${{ steps.release.outputs.release_created || github.event.inputs.tag}}
               with:
                   cache: npm
-                  node-version: 22
-                  registry-url: "https://registry.npmjs.org"
+                  node-version: 24
 
+            # Authentication comes from the OIDC token, so no npm token is needed.
+            # The trusted publisher on npmjs.com must name this workflow file.
             - if: ${{ steps.release.outputs.release_created || github.event.inputs.tag }}
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
               run: |
+                  npm install -g npm@latest
                   npm install
                   node --run build
                   npm publish \
