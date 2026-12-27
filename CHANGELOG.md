@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.3](https://github.com/xseman/conf.guard/compare/v0.1.2...v0.1.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **ci:** release ([90e9898](https://github.com/xseman/conf.guard/commit/90e9898366390e6cbca08480174fd67ab993a952))
+
+
+### Maintenance
+
+* publish via npm trusted publishing ([#9](https://github.com/xseman/conf.guard/issues/9)) ([3677612](https://github.com/xseman/conf.guard/commit/367761258984b562202d3739eb77706803ee3441))
+
 ## [0.1.2](https://github.com/xseman/conf.guard/compare/v0.1.1...v0.1.2) (2025-04-23)
 
 
